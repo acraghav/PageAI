@@ -11,32 +11,60 @@
       <header class="header">
         <div>
           <h1>Page2AI</h1>
-          <p>Ask Chrome's built-in AI about a page.</p>
+          <p>Explore pages and documents with on-device AI.</p>
         </div>
-        <button id="capture-button" class="secondary-button" type="button">Capture page</button>
+        <div class="header-actions">
+          <button id="new-chat-button" class="secondary-button" type="button" disabled>New chat</button>
+          <button id="capture-button" class="secondary-button" type="button">Capture page</button>
+        </div>
       </header>
 
       <section id="page-card" class="page-card" aria-live="polite">
         <strong id="page-title">No page captured</strong>
-        <p id="page-url">Capture the current tab to start a conversation.</p>
+        <p id="page-url">Capture a page or choose a local document to start.</p>
+        <div class="capture-controls">
+          <label for="capture-mode">Capture</label>
+          <select id="capture-mode" aria-label="Page capture mode">
+            <option value="article">Main article</option>
+            <option value="selection">Selected text</option>
+            <option value="page">Visible page text</option>
+          </select>
+          <input id="document-file" type="file" accept=".pdf,.docx,.txt,.md,.markdown,.html,.htm,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/html">
+          <label class="file-button secondary-button" for="document-file">Choose file</label>
+        </div>
         <details id="context-details" hidden>
-          <summary>Review captured text</summary>
+          <summary>Review captured context <span id="context-count"></span></summary>
           <pre id="page-preview"></pre>
+          <div id="metadata-summary" class="metadata-summary"></div>
         </details>
       </section>
 
-      <p id="status" class="status" role="status">Page text stays on your device.</p>
+      <p id="status" class="status" role="status">Page and document text stay on your device.</p>
+      <section id="suggestions" class="suggestions" aria-label="Suggested actions" hidden>
+        <div class="suggestions-heading">
+          <strong>Try asking</strong>
+          <span id="topic-badge" class="topic-badge"></span>
+        </div>
+        <div id="prompt-chips" class="prompt-chips"></div>
+        <div id="external-actions" class="external-actions" hidden>
+          <span class="external-note">Clicking sends the search query to Google. Page2AI does not fetch live results.</span>
+          <div id="search-links" class="search-links"></div>
+        </div>
+      </section>
       <section id="messages" class="messages" aria-label="Conversation"></section>
 
       <form id="chat-form" class="composer">
         <label class="sr-only" for="question">Message</label>
         <textarea id="question" rows="3" placeholder="Capture a page to get started." disabled></textarea>
         <div class="composer-footer">
-          <span>Enter to send · Shift+Enter for a new line</span>
-          <button id="send-button" type="submit" disabled>Send</button>
+          <span id="composer-hint">User-selected page content is processed locally.</span>
+          <div class="composer-actions">
+            <button id="stop-button" class="secondary-button" type="button" hidden>Stop</button>
+            <button id="send-button" type="submit" disabled>Send</button>
+          </div>
         </div>
       </form>
     </main>
-    <script src="sidepanel.js"></script>
+    <script src="sidepanel.bundle.js"></script>
   </body>
 </html>

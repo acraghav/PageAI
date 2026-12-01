@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Page2AI",
-  "version": "1.0.0",
-  "description": "Chat with Chrome's on-device AI about the page you're viewing.",
+  "version": "1.1.0",
+  "description": "Chat with Chrome's on-device AI about webpages and documents you choose.",
   "minimum_chrome_version": "138",
   "icons": {
     "128": "icons/icon128.png"

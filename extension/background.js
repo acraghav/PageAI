@@ -4,11 +4,10 @@ chrome.action.onClicked.addListener((tab) => {
     return;
   }
 
-  chrome.storage.session.set({ activeTabId: tab.id }).catch((error) => {
-    console.error("Could not save the tab opened with Page2AI.", error);
-  });
-
-  chrome.sidePanel.open({ windowId: tab.windowId }).catch((error) => {
-    console.error("Could not open the Page2AI side panel.", error);
-  });
+  chrome.storage.session
+    .set({ activeTabId: tab.id })
+    .then(() => chrome.sidePanel.open({ windowId: tab.windowId }))
+    .catch((error) => {
+      console.error("Could not open Page2AI for the selected tab.", error);
+    });
 });
