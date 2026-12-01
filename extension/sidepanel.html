@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page2AI</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>Page2AI</h1>
+          <p>Ask Chrome's built-in AI about a page.</p>
+        </div>
+        <button id="capture-button" class="secondary-button" type="button">Capture page</button>
+      </header>
+
+      <section id="page-card" class="page-card" aria-live="polite">
+        <strong id="page-title">No page captured</strong>
+        <p id="page-url">Capture the current tab to start a conversation.</p>
+        <details id="context-details" hidden>
+          <summary>Review captured text</summary>
+          <pre id="page-preview"></pre>
+        </details>
+      </section>
+
+      <p id="status" class="status" role="status">Page text stays on your device.</p>
+      <section id="messages" class="messages" aria-label="Conversation"></section>
+
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="question">Message</label>
+        <textarea id="question" rows="3" placeholder="Capture a page to get started." disabled></textarea>
+        <div class="composer-footer">
+          <span>Enter to send · Shift+Enter for a new line</span>
+          <button id="send-button" type="submit" disabled>Send</button>
+        </div>
+      </form>
+    </main>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
